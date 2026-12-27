@@ -7,13 +7,16 @@ class TileManager {
 
   constructor(scene) {
     this.scene = scene;
+
+    this.TILE_COL = 8
+    this.TILE_RAW = 6
   }
 
   // 5x5 타일을 생성하고 배열에 저장
   setPlaceTiles() {
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < this.TILE_COL; i++) {
       this.tiles[i] = []; // 행(Row) 초기화
-      for (let j = 0; j < 5; j++) {
+      for (let j = 0; j < this.TILE_RAW; j++) {
         const x = j * this.tileSize;
         const y = i * this.tileSize;
 

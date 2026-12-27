@@ -22,7 +22,6 @@ class GameScene extends PhaserSceneTool {
 
     this.add.image(0, 83, "karin").setDepth(200).setScale(0.5);
 
-
     this.setZoomKeys()
     this.setIce()
 
@@ -66,6 +65,24 @@ class GameScene extends PhaserSceneTool {
       console.log('wheel');
     });
 
+  }
+
+  update() {
+    const cam = this.cameras.main;
+    // 줌 배율에 관계없이 일정한 속도로 이동하려면 speed를 zoom으로 나눕니다.
+    const speed = this.cameraMoveSpeed / cam.zoom;
+
+    if (this.cursors.left.isDown) {
+      cam.scrollX -= speed;
+    } else if (this.cursors.right.isDown) {
+      cam.scrollX += speed;
+    }
+
+    if (this.cursors.up.isDown) {
+      cam.scrollY -= speed;
+    } else if (this.cursors.down.isDown) {
+      cam.scrollY += speed;
+    }
   }
 
   setIce() {
