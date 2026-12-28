@@ -1,0 +1,6 @@
+class Karin {
+
+    constructor() {
+        // move
+    }
+}
