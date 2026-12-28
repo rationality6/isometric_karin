@@ -85,7 +85,6 @@ class GameScene extends PhaserSceneTool {
 
   update() {
     const cam = this.cameras.main;
-    // 줌 배율에 관계없이 일정한 속도로 이동하려면 speed를 zoom으로 나눕니다.
     const speed = this.cameraMoveSpeed / cam.zoom;
 
     if (this.cursors.left.isDown) {
